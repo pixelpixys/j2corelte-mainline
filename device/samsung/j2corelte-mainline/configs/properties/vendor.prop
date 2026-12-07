@@ -1,0 +1,7 @@
+#
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+
+# The panel is 540x960; 240 dpi is the closest bucket.
+ro.sf.lcd_density=240

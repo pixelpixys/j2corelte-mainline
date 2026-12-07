@@ -1,0 +1,13 @@
+#
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+
+# Boot
+/dev/null /boot emmc defaults defaults
+
+# Recovery
+/dev/null /recovery emmc defaults defaults
+
+# ZRAM
+/dev/block/zram0 none swap defaults zramsize=50%

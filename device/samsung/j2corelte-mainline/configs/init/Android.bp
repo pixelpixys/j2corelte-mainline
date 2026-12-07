@@ -1,0 +1,17 @@
+//
+// SPDX-FileCopyrightText: The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+prebuilt_etc {
+    name: "init.j2corelte.rc",
+    src: "init.j2corelte.rc",
+    sub_dir: "init/hw",
+    vendor: true,
+}
+
+prebuilt_etc {
+    name: "ueventd.j2corelte.rc",
+    src: "ueventd.j2corelte.rc",
+    vendor: true,
+}

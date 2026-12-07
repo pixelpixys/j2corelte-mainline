@@ -1,0 +1,17 @@
+#
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+
+import /vendor/etc/init/hw/init.mainline.rc
+
+# Mount
+on fs
+    mount_all --early
+
+on late-fs
+    mount_all --late
+
+# ZRAM: the common zram.rc swaps on when this property is set.
+on boot
+    setprop persist.sys.zram_enabled 1
