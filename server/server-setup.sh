@@ -15,10 +15,14 @@ JOBS=$(nproc)
 
 echo "== build dir: $BUILD_DIR, jobs: $JOBS"
 
+SUDO=""
+if [ "$(id -u)" -ne 0 ] && command -v sudo >/dev/null; then SUDO=sudo; fi
+
 if [ "${SKIP_DEPS:-}" != yes ] && command -v apt-get >/dev/null; then
     echo "== installing packages (SKIP_DEPS=yes to skip)"
-    sudo apt-get update
-    sudo apt-get install -y git-core gnupg flex bison build-essential zip curl \
+    export DEBIAN_FRONTEND=noninteractive
+    $SUDO apt-get update
+    $SUDO apt-get install -y git-core gnupg flex bison build-essential zip curl \
         zlib1g-dev libc6-dev-i386 lib32ncurses5-dev x11proto-core-dev \
         libx11-dev lib32z1-dev libgl1-mesa-dev libxml2-utils xsltproc unzip \
         fontconfig python3 python-is-python3 rsync ccache
@@ -41,7 +45,8 @@ repo init -u https://github.com/LineageOS/android.git -b "$BRANCH" --no-clone-bu
 # virt, Xiaomi and kernel trees we do not build.
 echo "== local manifests"
 mkdir -p .repo/local_manifests
-for f in mainline-remotes.xml mainline.xml mainline-external.xml mainline-dep-lineageos.xml; do
+for f in mainline-remotes.xml mainline.xml mainline-external.xml \
+         mainline-dep-lineageos.xml mainline-dep-baylibre.xml; do
     curl -fsSL "$ORG/$f" -o ".repo/local_manifests/$f"
 done
 
