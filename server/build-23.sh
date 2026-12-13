@@ -40,6 +40,11 @@ rm -rf device/samsung/j2corelte-mainline device/samsung/j2corelte
 cp -a "$BUNDLE_DIR/device/samsung/j2corelte-mainline" device/samsung/
 # board_config.mk looks up device/<vendor>/<TARGET_DEVICE>, so the dir must be named j2corelte
 ln -sfn j2corelte-mainline device/samsung/j2corelte
+# generic_init (images-in-userdata first stage, rdinit=/system/bin/generic_init)
+# is 24.0-only. For 23.2 we boot these images with the existing 24.0 boot.img,
+# so drop the module and its soong config.
+sed -i '/generic_init_first_stage/d; /soong_config_set_bool,generic_init/d' \
+    device/samsung/j2corelte-mainline/device.mk
 
 echo "== AOSP cp2a fix: libjxl/dng_sdk got vendor_available, their deps did not"
 python3 - <<'PY'
