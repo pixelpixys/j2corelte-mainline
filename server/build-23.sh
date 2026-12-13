@@ -41,6 +41,25 @@ cp -a "$BUNDLE_DIR/device/samsung/j2corelte-mainline" device/samsung/
 # board_config.mk looks up device/<vendor>/<TARGET_DEVICE>, so the dir must be named j2corelte
 ln -sfn j2corelte-mainline device/samsung/j2corelte
 
+echo "== AOSP cp2a fix: libjxl/dng_sdk got vendor_available, their deps did not"
+python3 - <<'PY'
+import re
+targets = [
+    ("external/skia/Android.bp", "libskia_skcms"),
+    ("external/google-highway/Android.bp", "libhwy"),
+    ("external/XMP-Toolkit-SDK/Android.bp", "zuid_md5"),
+    ("external/XMP-Toolkit-SDK/Android.bp", "xmp_toolkit_sdk"),
+]
+for path, name in targets:
+    src = open(path).read()
+    m = re.search(r'name: "%s",\n' % re.escape(name), src)
+    if not m or "vendor_available" in src[m.end():m.end() + 120]:
+        continue
+    src = src[:m.end()] + "    vendor_available: true,\n" + src[m.end():]
+    open(path, "w").write(src)
+    print("patched", path, name)
+PY
+
 echo "== build"
 set +u
 source build/envsetup.sh

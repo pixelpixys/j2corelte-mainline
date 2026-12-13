@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- LineageOS 22.2 (Android 15) mainline stack, hand-written 2026-12-14.
+     me-cafebabe has no 22.2 manifest; all projects below are in LineageOS
+     with a lineage-22.2 branch. Put into .repo/local_manifests/ of a
+     `repo init -b lineage-22.2` tree. -->
+<manifest>
+  <remote name="llos" fetch="https://github.com/LineageOS" revision="lineage-22.2" />
+
+  <!-- mainline core -->
+  <project path="device/mainline/common" name="android_device_mainline_common" groups="mainline" remote="llos" />
+  <project path="hardware/mainline" name="android_hardware_mainline" groups="mainline" remote="llos" />
+  <project path="external/linux-firmware-mainline" name="android_external_linux-firmware-mainline" groups="mainline" remote="llos" />
+  <project path="external/mesa" name="android_external_mesa" groups="mainline" remote="llos" />
+  <project path="kernel/mainline/configs" name="android_kernel_mainline_configs" groups="mainline" remote="llos" />
+  <project path="prebuilts/bootmgr" name="android_prebuilts_bootmgr" groups="mainline" remote="llos" />
+
+  <!-- optional HAL deps -->
+  <project path="external/tinyhal" name="android_external_tinyhal" groups="mainline" remote="llos" />
+  <project path="hardware/sony/timekeep" name="android_hardware_sony_timekeep" groups="mainline" remote="llos" />
+</manifest>
