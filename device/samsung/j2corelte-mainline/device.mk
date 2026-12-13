@@ -23,10 +23,14 @@ $(call inherit-product, frameworks/native/build/phone-hdpi-dalvik-heap.mk)
 TARGET_INITIAL_BRINGUP := true
 
 # Display
-TARGET_USES_FRAMEBUFFER_DISPLAY := true
+TARGET_GRAPHICS := mesa
+TARGET_GRAPHICS_EGL := mesa
+TARGET_GRAPHICS_VULKAN := swiftshader
+TARGET_GRAPHICS_ALLOCATOR_HAL := gralloc_gbm_mesa
+TARGET_GRAPHICS_COMPOSER_HAL := drm_hwcomposer
 
 # Hardware we do not have yet
-TARGET_HAS_BATTERY := false
+TARGET_HAS_BATTERY := true
 TARGET_HAS_VIBRATOR := false
 TARGET_SUPPORTS_SUSPEND := false
 
