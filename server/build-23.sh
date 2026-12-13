@@ -1,0 +1,47 @@
+#!/bin/bash
+# Build LineageOS 23.2 (Android 16) for j2corelte on the shared server.
+set -euo pipefail
+
+BUILD_DIR=${BUILD_DIR:-$HOME/android/lineage-23}
+BRANCH=lineage-23.2
+ORG=https://raw.githubusercontent.com/me-cafebabe-aosp-mainline/local_manifests/$BRANCH
+BUNDLE_DIR=$(cd "$(dirname "$0")/.." && pwd)
+JOBS=${JOBS:-4}
+
+echo "== build dir: $BUILD_DIR, branch: $BRANCH, jobs: $JOBS"
+
+if ! command -v repo >/dev/null; then
+    mkdir -p "$HOME/bin"
+    curl -fsSL https://storage.googleapis.com/git-repo-downloads/repo -o "$HOME/bin/repo"
+    chmod +x "$HOME/bin/repo"
+    export PATH="$HOME/bin:$PATH"
+fi
+
+echo "== repo init"
+mkdir -p "$BUILD_DIR"
+cd "$BUILD_DIR"
+repo init -u https://github.com/LineageOS/android.git -b "$BRANCH" --no-clone-bundle
+
+echo "== local manifests"
+mkdir -p .repo/local_manifests
+for f in mainline-remotes.xml mainline.xml \
+         mainline-dep-lineageos.xml mainline-dep-baylibre.xml; do
+    curl -fsSL "$ORG/$f" -o ".repo/local_manifests/$f"
+done
+
+echo "== repo sync (this takes a while)"
+repo sync -c -j"$JOBS" --force-sync --no-clone-bundle --no-tags
+
+echo "== device tree"
+mkdir -p device/samsung
+rm -rf device/samsung/j2corelte-mainline
+cp -a "$BUNDLE_DIR/device/samsung/j2corelte-mainline" device/samsung/
+
+echo "== build"
+source build/envsetup.sh
+lunch lineage_j2corelte-userdebug
+mka bootimage systemimage vendorimage -j"$JOBS"
+
+OUT=$(get_build_var PRODUCT_OUT)
+echo "== done: $OUT/{boot,system,vendor}.img"
+ls -l "$OUT/boot.img" "$OUT/system.img" "$OUT/vendor.img"
