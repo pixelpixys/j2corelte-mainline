@@ -29,17 +29,22 @@ for f in mainline-remotes.xml mainline.xml \
     curl -fsSL "$ORG/$f" -o ".repo/local_manifests/$f"
 done
 
-echo "== repo sync (this takes a while)"
-repo sync -c -j"$JOBS" --force-sync --no-clone-bundle --no-tags
+if [ "${SKIP_SYNC:-}" != yes ]; then
+    echo "== repo sync (this takes a while)"
+    repo sync -c -j"$JOBS" --force-sync --no-clone-bundle --no-tags
+fi
 
 echo "== device tree"
 mkdir -p device/samsung
-rm -rf device/samsung/j2corelte-mainline
+rm -rf device/samsung/j2corelte-mainline device/samsung/j2corelte
 cp -a "$BUNDLE_DIR/device/samsung/j2corelte-mainline" device/samsung/
+# board_config.mk looks up device/<vendor>/<TARGET_DEVICE>, so the dir must be named j2corelte
+ln -sfn j2corelte-mainline device/samsung/j2corelte
 
 echo "== build"
+set +u
 source build/envsetup.sh
-lunch lineage_j2corelte-userdebug
+lunch lineage_j2corelte-trunk_staging-userdebug
 mka bootimage systemimage vendorimage -j"$JOBS"
 
 OUT=$(get_build_var PRODUCT_OUT)
