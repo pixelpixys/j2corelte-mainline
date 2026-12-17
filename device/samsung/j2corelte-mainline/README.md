@@ -61,7 +61,7 @@ Outputs: `out/target/product/j2corelte/{boot,system,vendor}.img`.
 copied as files into `android/` on `USERDATA` (p26), not written to the
 `SYSTEM`/`VENDOR` partitions. `generic_init` also needs empty `metadata`,
 `userdata` and `firmware` directories inside `android/`; `/metadata` must be
-`root:root` mode `0770`. See the top-level README for the full TWRP commands.
+`root:root` mode `0771`. See the top-level README for the full TWRP commands.
 
 `server/push-images.sh <out/target/product/j2corelte>` performs the copy and
 creates those directories. It formats USERDATA as ext4 only with

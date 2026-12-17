@@ -35,7 +35,7 @@ adb shell "mount /data"
 adb shell "df -h /data"   # must be USERDATA, not tmpfs
 adb shell "mkdir -p /data/android/metadata /data/android/userdata /data/android/firmware"
 adb shell "chown 0:0 /data/android/metadata"
-adb shell "chmod 0770 /data/android/metadata"
+adb shell "chmod 0771 /data/android/metadata"
 
 adb push system.img /data/android/system.img
 adb push vendor.img /data/android/vendor.img
@@ -48,7 +48,7 @@ adb reboot
 `system.img` and `vendor.img` are files on `USERDATA` (p26), not images for
 the `SYSTEM`/`VENDOR` partitions. `generic_init` also needs the empty
 `metadata`, `userdata` and `firmware` directories; without them Android hangs
-at the boot logo. `/metadata` must be owned by `root:root` with mode `0770`.
+at the boot logo. `/metadata` must be `root:root` mode `0771`: `aconfigd` runs as user `system` and has to traverse into `/metadata/aconfig`, so `0770` breaks aconfig and `system_server` crash-loops at boot.
 
 `server/push-images.sh <out/target/product/j2corelte>` performs the same steps.
 It only formats USERDATA when run with `CONFIRM=yes`; formatting erases the

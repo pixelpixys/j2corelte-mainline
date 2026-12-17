@@ -26,7 +26,7 @@ fi
 echo "== creating the android directory"
 adb shell "mkdir -p /tmp/u && mount -t ext4 $USERDATA /tmp/u &&
            mkdir -p /tmp/u/android/metadata /tmp/u/android/userdata /tmp/u/android/firmware &&
-           chown 0:0 /tmp/u/android/metadata && chmod 0770 /tmp/u/android/metadata"
+           chown 0:0 /tmp/u/android/metadata && chmod 0771 /tmp/u/android/metadata"
 
 echo "== copying images (system.img is the slow one)"
 adb push "$OUT/system.img" /tmp/u/android/system.img
