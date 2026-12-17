@@ -57,6 +57,12 @@ Outputs: `out/target/product/j2corelte/{boot,system,vendor}.img`.
 
 ## Install
 
-`boot.img` goes to the `boot` partition. The other two are copied as files
-into `android/` on `USERDATA`, which is formatted once (ext4) by
-`server/push-images.sh`.
+`boot.img` goes to the `boot` partition. `system.img` and `vendor.img` are
+copied as files into `android/` on `USERDATA` (p26), not written to the
+`SYSTEM`/`VENDOR` partitions. `generic_init` also needs empty `metadata`,
+`userdata` and `firmware` directories inside `android/`; `/metadata` must be
+`root:root` mode `0770`. See the top-level README for the full TWRP commands.
+
+`server/push-images.sh <out/target/product/j2corelte>` performs the copy and
+creates those directories. It formats USERDATA as ext4 only with
+`CONFIRM=yes`, which erases the existing images and data.
